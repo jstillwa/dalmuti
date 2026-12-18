@@ -1,0 +1,7 @@
+chain_check report
+project: .
+nodes: 60 traced, 6 excluded, 13 components, 7 features
+edges: 42 eager, 1 deferred
+
+
+RESULT: clean

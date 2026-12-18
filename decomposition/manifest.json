@@ -1,0 +1,727 @@
+{
+  "project": "dalmuti4",
+  "stack": "python3.11-uv",
+  "schema": 3,
+  "ontology_version": "sha256:9a657079556e",
+  "entrypoint": "python3 -m dalmuti4",
+  "health": "http://127.0.0.1:8000/healthz",
+  "boot_timeout_seconds": 10.0,
+  "skip_budget": 158,
+  "checkers": {
+    "schema": 1,
+    "entries": [
+      {
+        "name": "chain_check",
+        "path": "decomposition/scripts/chain_check.py",
+        "sha256": "77b354e7fac8370244b689b08b90529622f4c089d5faba43c2b996fda85f263a",
+        "source_version": "0.7.0",
+        "canary": "decomposition/scripts/canaries/chain_check"
+      },
+      {
+        "name": "trace_check",
+        "path": "decomposition/scripts/trace_check.py",
+        "sha256": "ae12b0df1a7335b9c60910d37b0f6733bce479513501c40daa51cb552881a153",
+        "source_version": "0.6.0",
+        "canary": "decomposition/scripts/canaries/trace_check"
+      },
+      {
+        "name": "iface_check",
+        "path": "decomposition/scripts/iface_check.py",
+        "sha256": "e96665f678746842181b1e8b4418ab64fd649bc1d4940fa3212ecfcb84af53a1",
+        "source_version": "0.6.0",
+        "canary": "decomposition/scripts/canaries/iface_check"
+      },
+      {
+        "name": "boot_check",
+        "path": "decomposition/scripts/boot_check.py",
+        "sha256": "5f3fb590bccacfa8dd73653683dc597582a21671344ba58aa724350997d2c031",
+        "source_version": "0.6.0",
+        "canary": "decomposition/scripts/canaries/boot_check"
+      },
+      {
+        "name": "pytest_budget",
+        "path": "decomposition/scripts/pytest_budget.py",
+        "sha256": "f1bd2e0e7600121773a2fe6abe07b936666eb8dc317f3ad3f29a6aeedf70b6f6",
+        "source_version": "0.6.0",
+        "canary": "decomposition/scripts/canaries/pytest_budget"
+      },
+      {
+        "name": "ontology_lint",
+        "path": "decomposition/scripts/ontology_lint.py",
+        "sha256": "65699f27e82224a360c30a469c130fd9ec2a73b7b2de0867986f442b4d814063",
+        "source_version": "0.6.0",
+        "canary": "decomposition/scripts/canaries/ontology_lint"
+      },
+      {
+        "name": "family_check",
+        "path": "decomposition/scripts/family_check.py",
+        "sha256": "dd4b43848f14556cea4d18f90598d69f677c6b3813fbb5c7c9d01b5cacbd0a96",
+        "source_version": "0.6.0",
+        "canary": "decomposition/scripts/canaries/family_check"
+      },
+      {
+        "name": "concurrency_lint",
+        "path": "decomposition/scripts/concurrency_lint.py",
+        "sha256": "9b7dead10084e01cb5abb4b18fabfca7e6d6f01aa93ca8b04bbec05310ece1d4",
+        "source_version": "0.6.0",
+        "canary": "decomposition/scripts/canaries/concurrency_lint"
+      },
+      {
+        "name": "receipt_lint",
+        "path": "decomposition/scripts/receipt_lint.py",
+        "sha256": "a89433cc981fafdb77a1f1f199c31dd617d9cf023099c3fdf992e89104bc1e9e",
+        "source_version": "0.7.1",
+        "canary": "decomposition/scripts/canaries/receipt_lint"
+      },
+      {
+        "name": "requeue_check",
+        "path": "decomposition/scripts/requeue_check.py",
+        "sha256": "02d825cc44e59884344a2c0ea8b19a4b1110514313b3a13f9d0b50f3ad7ba1b5",
+        "source_version": "0.6.0",
+        "canary": "decomposition/scripts/canaries/requeue_check"
+      },
+      {
+        "name": "closeout_gate",
+        "path": "decomposition/scripts/closeout_gate.py",
+        "sha256": "633f4080e1adab229fa6a5bccfaacaa84ead0698665e070f679544dbfbe79edc",
+        "source_version": "0.6.0",
+        "canary": "decomposition/scripts/canaries/closeout_gate"
+      }
+    ]
+  },
+  "families": {
+    "schema": 1,
+    "entries": [
+      {
+        "family_id": "FAM-01-auto-action-counter",
+        "invariant": "every AutoAction member applying a player-move reaches telemetry.increment('auto_actions_taken')",
+        "source": {
+          "kind": "enum_members",
+          "artifact": "src/dalmuti4/pacing.py",
+          "symbol": "AutoAction"
+        },
+        "exempt": {
+          "ESCALATE_TO_HOST": "not a move on a player's behalf",
+          "EXPIRE_LOBBY": "not a move on a player's behalf",
+          "NONE": "sentinel, no action applied"
+        },
+        "check": "enum_counter_reach",
+        "defect_ids": [
+          "DEF-36"
+        ]
+      },
+      {
+        "family_id": "FAM-02-create-flag-order",
+        "invariant": "every create-flag x round-count-order cell parses round_limit (gate must carry each cell)",
+        "source": {
+          "kind": "flag_tuple",
+          "symbol": "_CREATE_FLAGS",
+          "artifacts": [
+            "src/dalmuti4/adapters/mattermost.py",
+            "src/dalmuti4/adapters/slack.py"
+          ]
+        },
+        "gates": {
+          "src/dalmuti4/adapters/mattermost.py": "tests/test_gate_dom_adapter_mattermost.py",
+          "src/dalmuti4/adapters/slack.py": "tests/test_gate_dom_adapter_slack.py"
+        },
+        "check": "flag_order_cells",
+        "defect_ids": [
+          "DEF-11"
+        ]
+      },
+      {
+        "family_id": "FAM-03-connect-redaction",
+        "invariant": "every psycopg.connect call site sits inside a DSN-redaction boundary",
+        "source": {
+          "kind": "callsite_sweep",
+          "artifact": "src",
+          "symbol": "psycopg.connect"
+        },
+        "check": "connect_redaction",
+        "defect_ids": [
+          "DEF-37"
+        ]
+      },
+      {
+        "family_id": "FAM-04-consumed-subset-authenticated",
+        "invariant": "identity fields an adapter consumes into a GameCommand are a subset of the fields its auth scheme covers",
+        "source": {
+          "kind": "module_set",
+          "artifacts": [
+            "src/dalmuti4/adapters/mattermost.py",
+            "src/dalmuti4/adapters/slack.py"
+          ],
+          "symbols": {
+            "src/dalmuti4/adapters/mattermost.py": "_action_to_command",
+            "src/dalmuti4/adapters/slack.py": "_interaction_to_command"
+          }
+        },
+        "check": "consumed_subset",
+        "defect_ids": [
+          "DEF-08"
+        ]
+      },
+      {
+        "family_id": "FAM-05-taxation-fill",
+        "invariant": "settle_taxation terminates with a settled round for every fill cell of its chosen dict {empty,partial,full}",
+        "source": {
+          "kind": "dict_param_fill",
+          "artifact": "src/dalmuti4/engine/game.py",
+          "symbol": "settle_taxation",
+          "param": "chosen"
+        },
+        "check": "settle_fill_probe",
+        "defect_ids": [
+          "DEF-20"
+        ]
+      },
+      {
+        "family_id": "FAM-06-auto-decline-shapes",
+        "invariant": "every committed auto-decline shape yields >= 1 Surface.ANNOUNCEMENT view",
+        "source": {
+          "kind": "decision_states",
+          "artifact": "decomposition/decisions.md",
+          "decision": "D-023",
+          "emitter": "notify_revolution_declined_by_default",
+          "emitter_artifact": "src/dalmuti4/pacing.py"
+        },
+        "check": "decline_shape_probe",
+        "defect_ids": [
+          "DEF-35"
+        ]
+      }
+    ]
+  },
+  "features": [
+    {
+      "id": "feat.lobby",
+      "name": "Game lobby in a channel",
+      "goal": "g.play-anywhere",
+      "nodes": [
+        "dom.dalmuti4.lobby",
+        "dom.dalmuti4.variant-registry",
+        "dom.dalmuti4.command-router"
+      ]
+    },
+    {
+      "id": "feat.play",
+      "name": "Async turn-taking with validated plays",
+      "goal": "g.fair-rules",
+      "nodes": [
+        "dom.dalmuti4.deal",
+        "dom.dalmuti4.hand",
+        "dom.dalmuti4.play-validation",
+        "dom.dalmuti4.trick-cycle",
+        "dom.dalmuti4.legal-plays",
+        "dom.dalmuti4.rendering"
+      ]
+    },
+    {
+      "id": "feat.variants",
+      "name": "Selectable rule engines (Great Dalmuti / President)",
+      "goal": "g.fair-rules",
+      "nodes": [
+        "dom.dalmuti4.deck",
+        "dom.dalmuti4.rank-ordering",
+        "dom.dalmuti4.rules-digest"
+      ]
+    },
+    {
+      "id": "feat.rounds",
+      "name": "Round completion, roles, taxation, standings",
+      "goal": "g.play-anywhere",
+      "nodes": [
+        "dom.dalmuti4.round-lifecycle",
+        "dom.dalmuti4.taxation",
+        "dom.dalmuti4.role-assignment",
+        "dom.dalmuti4.revolution",
+        "dom.dalmuti4.standings"
+      ]
+    },
+    {
+      "id": "feat.pacing",
+      "name": "Turn notifications, reminders, stall handling",
+      "goal": "g.async-friendly",
+      "nodes": [
+        "dom.dalmuti4.notifications",
+        "dom.dalmuti4.reminders",
+        "dom.dalmuti4.stall-handling",
+        "dom.dalmuti4.scheduler"
+      ]
+    },
+    {
+      "id": "feat.recovery",
+      "name": "Naming a game, and recovering a lost prompt",
+      "goal": "g.async-friendly",
+      "nodes": [
+        "dom.dalmuti4.game-codes",
+        "dom.dalmuti4.recovery"
+      ]
+    },
+    {
+      "id": "feat.achievements",
+      "name": "Lifetime achievements and badges",
+      "goal": "g.play-anywhere",
+      "nodes": [
+        "dom.dalmuti4.achievements"
+      ]
+    }
+  ],
+  "retained": [
+    {
+      "id": "q.functional-suitability",
+      "source": "ontology",
+      "answer": "yes",
+      "inferred": true,
+      "walked": true,
+      "priority": "must"
+    },
+    {
+      "id": "q.performance",
+      "source": "ontology",
+      "answer": "yes",
+      "inferred": true,
+      "walked": true,
+      "priority": "should",
+      "fit": true
+    },
+    {
+      "id": "q.compatibility",
+      "source": "ontology",
+      "answer": "yes",
+      "inferred": false,
+      "walked": true,
+      "priority": "must"
+    },
+    {
+      "id": "q.usability",
+      "source": "ontology",
+      "answer": "yes",
+      "inferred": true,
+      "walked": true,
+      "priority": "should"
+    },
+    {
+      "id": "q.reliability",
+      "source": "ontology",
+      "answer": "yes",
+      "inferred": true,
+      "walked": true,
+      "priority": "should"
+    },
+    {
+      "id": "q.security",
+      "source": "ontology",
+      "answer": "yes",
+      "inferred": true,
+      "walked": true,
+      "priority": "must"
+    },
+    {
+      "id": "q.maintainability",
+      "source": "ontology",
+      "answer": "yes",
+      "inferred": true,
+      "walked": true,
+      "priority": "should"
+    },
+    {
+      "id": "q.rules-fidelity",
+      "source": "ontology",
+      "answer": "yes",
+      "inferred": true,
+      "walked": true,
+      "priority": "must"
+    },
+    {
+      "id": "sec.authn",
+      "source": "ontology",
+      "answer": "yes",
+      "inferred": true,
+      "walked": true,
+      "priority": "must"
+    },
+    {
+      "id": "sec.access-control",
+      "source": "ontology",
+      "answer": "yes",
+      "inferred": true,
+      "walked": true,
+      "priority": "must"
+    },
+    {
+      "id": "sec.input-validation",
+      "source": "ontology",
+      "answer": "yes",
+      "inferred": true,
+      "walked": true,
+      "priority": "must"
+    },
+    {
+      "id": "sec.errors-logging",
+      "source": "ontology",
+      "answer": "yes",
+      "inferred": true,
+      "walked": true,
+      "priority": "should"
+    },
+    {
+      "id": "sec.api",
+      "source": "ontology",
+      "answer": "yes",
+      "inferred": true,
+      "walked": true,
+      "priority": "should"
+    },
+    {
+      "id": "rt.config",
+      "source": "ontology",
+      "answer": "yes",
+      "inferred": true,
+      "walked": true,
+      "priority": "should"
+    },
+    {
+      "id": "rt.backing-services",
+      "source": "ontology",
+      "answer": "yes",
+      "inferred": true,
+      "walked": true,
+      "priority": "should"
+    },
+    {
+      "id": "rt.processes-stateless",
+      "source": "ontology",
+      "answer": "yes",
+      "inferred": true,
+      "walked": true,
+      "priority": "should"
+    },
+    {
+      "id": "rt.logs-as-streams",
+      "source": "ontology",
+      "answer": "yes",
+      "inferred": true,
+      "walked": true,
+      "priority": "could"
+    },
+    {
+      "id": "rt.disposability",
+      "source": "ontology",
+      "answer": "yes",
+      "inferred": true,
+      "walked": true,
+      "priority": "must"
+    },
+    {
+      "id": "rt.dependencies",
+      "source": "ontology",
+      "answer": "yes",
+      "inferred": false,
+      "walked": true,
+      "priority": "should"
+    },
+    {
+      "id": "rt.build-release-run",
+      "source": "ontology",
+      "answer": "yes",
+      "inferred": true,
+      "walked": true,
+      "priority": "must",
+      "shape": "composition-root"
+    },
+    {
+      "id": "rt.dev-prod-parity",
+      "source": "ontology",
+      "answer": "yes",
+      "inferred": true,
+      "walked": true,
+      "priority": "should"
+    },
+    {
+      "id": "ops.observability",
+      "source": "ontology",
+      "answer": "yes",
+      "inferred": true,
+      "walked": true,
+      "priority": "should"
+    },
+    {
+      "id": "ops.reliability-backups",
+      "source": "ontology",
+      "answer": "yes",
+      "inferred": true,
+      "walked": true,
+      "priority": "could"
+    },
+    {
+      "id": "ops.cost",
+      "source": "ontology",
+      "answer": "yes",
+      "inferred": false,
+      "walked": true,
+      "priority": "could"
+    },
+    {
+      "id": "ops.deployment",
+      "source": "ontology",
+      "answer": "yes",
+      "inferred": false,
+      "walked": true,
+      "priority": "must"
+    },
+    {
+      "id": "data.model",
+      "source": "ontology",
+      "answer": "yes",
+      "inferred": true,
+      "walked": true,
+      "priority": "must"
+    },
+    {
+      "id": "data.persistence",
+      "source": "ontology",
+      "answer": "yes",
+      "inferred": true,
+      "walked": true,
+      "priority": "must"
+    },
+    {
+      "id": "data.migration",
+      "source": "ontology",
+      "answer": "yes",
+      "inferred": true,
+      "walked": true,
+      "priority": "should"
+    },
+    {
+      "id": "data.privacy",
+      "source": "ontology",
+      "answer": "yes",
+      "inferred": true,
+      "walked": true,
+      "priority": "could"
+    },
+    {
+      "id": "if.api-contract",
+      "source": "ontology",
+      "answer": "yes",
+      "inferred": true,
+      "walked": true,
+      "priority": "should"
+    },
+    {
+      "id": "ux.presentation",
+      "source": "ontology",
+      "answer": "yes",
+      "inferred": true,
+      "walked": true,
+      "priority": "must"
+    },
+    {
+      "id": "ux.accessibility",
+      "source": "ontology",
+      "answer": "yes",
+      "inferred": true,
+      "walked": true,
+      "priority": "could"
+    }
+  ],
+  "excluded": [
+    {
+      "id": "q.portability",
+      "reason": "single deployment target (Railway); env portability covered by rt.config + rt.dependencies"
+    },
+    {
+      "id": "sec.session",
+      "reason": "no self-managed sessions; every inbound request independently verified via platform signature/token"
+    },
+    {
+      "id": "sec.crypto",
+      "reason": "low data sensitivity; TLS terminated by Railway/platforms; secrets via environment (rt.config)"
+    },
+    {
+      "id": "ops.performance-efficiency",
+      "reason": "trivial load; smallest instance; sizing folded into ops.cost"
+    },
+    {
+      "id": "data.retention",
+      "reason": "no regulated data; finished-game pruning is domain housekeeping, not a retention policy"
+    },
+    {
+      "id": "if.i18n",
+      "reason": "English-only v1"
+    }
+  ],
+  "domain_nodes": [
+    {
+      "id": "dom.dalmuti4.deck",
+      "priority": "must",
+      "walked": true,
+      "shape": "pure-calculation"
+    },
+    {
+      "id": "dom.dalmuti4.rank-ordering",
+      "priority": "must",
+      "walked": true,
+      "shape": "pure-calculation"
+    },
+    {
+      "id": "dom.dalmuti4.deal",
+      "priority": "must",
+      "walked": true,
+      "shape": "pure-calculation"
+    },
+    {
+      "id": "dom.dalmuti4.hand",
+      "priority": "must",
+      "walked": true,
+      "shape": "pure-calculation"
+    },
+    {
+      "id": "dom.dalmuti4.play-validation",
+      "priority": "must",
+      "walked": true,
+      "shape": "rules-engine"
+    },
+    {
+      "id": "dom.dalmuti4.trick-cycle",
+      "priority": "must",
+      "walked": true,
+      "shape": "state-machine"
+    },
+    {
+      "id": "dom.dalmuti4.round-lifecycle",
+      "priority": "must",
+      "walked": true,
+      "shape": "state-machine"
+    },
+    {
+      "id": "dom.dalmuti4.taxation",
+      "priority": "must",
+      "walked": true,
+      "shape": "workflow-saga"
+    },
+    {
+      "id": "dom.dalmuti4.role-assignment",
+      "priority": "must",
+      "walked": true,
+      "shape": "pure-calculation"
+    },
+    {
+      "id": "dom.dalmuti4.lobby",
+      "priority": "must",
+      "walked": true,
+      "shape": "state-machine"
+    },
+    {
+      "id": "dom.dalmuti4.command-router",
+      "priority": "must",
+      "walked": true,
+      "shape": "parser-validator"
+    },
+    {
+      "id": "dom.dalmuti4.rendering",
+      "priority": "must",
+      "walked": true,
+      "shape": "aggregator-projection"
+    },
+    {
+      "id": "dom.dalmuti4.adapter-interface",
+      "priority": "must",
+      "walked": true,
+      "shape": "adapter-boundary"
+    },
+    {
+      "id": "dom.dalmuti4.adapter-slack",
+      "priority": "must",
+      "walked": true,
+      "shape": "adapter-boundary"
+    },
+    {
+      "id": "dom.dalmuti4.repository",
+      "priority": "must",
+      "walked": true,
+      "shape": "crud-entity"
+    },
+    {
+      "id": "dom.dalmuti4.notifications",
+      "priority": "must",
+      "walked": true,
+      "shape": "stream-event"
+    },
+    {
+      "id": "dom.dalmuti4.variant-registry",
+      "priority": "should",
+      "walked": true,
+      "shape": "rules-engine"
+    },
+    {
+      "id": "dom.dalmuti4.legal-plays",
+      "priority": "should",
+      "walked": true,
+      "shape": "search-solver"
+    },
+    {
+      "id": "dom.dalmuti4.stall-handling",
+      "priority": "should",
+      "walked": true,
+      "shape": "workflow-saga"
+    },
+    {
+      "id": "dom.dalmuti4.reminders",
+      "priority": "should",
+      "walked": true,
+      "shape": "pure-calculation"
+    },
+    {
+      "id": "dom.dalmuti4.scheduler",
+      "priority": "should",
+      "walked": true,
+      "shape": "workflow-saga"
+    },
+    {
+      "id": "dom.dalmuti4.adapter-mattermost",
+      "priority": "must",
+      "walked": true,
+      "shape": "adapter-boundary"
+    },
+    {
+      "id": "dom.dalmuti4.rules-digest",
+      "priority": "should",
+      "walked": true,
+      "shape": "parser-validator"
+    },
+    {
+      "id": "dom.dalmuti4.revolution",
+      "priority": "could",
+      "walked": true,
+      "shape": "pure-calculation"
+    },
+    {
+      "id": "dom.dalmuti4.standings",
+      "priority": "could",
+      "walked": true,
+      "shape": "aggregator-projection"
+    },
+    {
+      "id": "dom.dalmuti4.game-codes",
+      "priority": "should",
+      "walked": true,
+      "shape": "pure-calculation"
+    },
+    {
+      "id": "dom.dalmuti4.recovery",
+      "priority": "should",
+      "walked": true,
+      "shape": "aggregator-projection"
+    },
+    {
+      "id": "dom.dalmuti4.achievements",
+      "priority": "could",
+      "walked": true,
+      "shape": "aggregator-projection"
+    }
+  ]
+}

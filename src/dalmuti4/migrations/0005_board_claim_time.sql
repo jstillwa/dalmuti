@@ -1,0 +1,11 @@
+-- 0005: board_messages.claimed_at separates a first-board claim IN FLIGHT
+-- from a claim ABANDONED. The claim sentinel (message_ref = '', its
+-- game_version stamped with the claim's own) must suppress a concurrent board delivery -- its owner is mid-POST,
+-- and a second fresh post leaves two boards in the channel for the life of
+-- the game -- yet a claimer that crashed before saving must not strand the
+-- game boardless forever. Time is the only discriminator between those two
+-- states: a live claim resolves within one platform call (seconds), so a
+-- sentinel older than the takeover window is abandoned and the next board
+-- delivery adopts it atomically. NULL (a row that predates this column)
+-- reads as abandoned.
+ALTER TABLE board_messages ADD COLUMN claimed_at TIMESTAMPTZ;

@@ -1,0 +1,92 @@
+[project]
+name = "dalmuti4"
+version = "0.7.0"
+description = "Async Great Dalmuti / President for Slack and Mattermost"
+requires-python = ">=3.12"
+dependencies = [
+    "psycopg[binary,pool]==3.3.9",
+    "slack-sdk==3.47.0",
+]
+
+[project.scripts]
+dalmuti4 = "dalmuti4.app:main"
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "hypothesis==6.170.15",
+    # PINNED, and an equality pin rather than a floor. Before this, ruff was not
+    # a project dependency at all, so `uv run ruff` fell through to whatever the
+    # machine happened to have installed globally. The lint gate reported "All
+    # checks passed" and then 168 findings across untouched files hours later,
+    # on the same commit, because the global binary had been upgraded
+    # underneath it. A gate that answers differently on two machines, or on one
+    # machine on two days, is not a gate. Raise this deliberately, not by
+    # accident.
+    "ruff==0.17.3",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+# hatchling's default packaging includes every VCS-tracked file under each
+# listed package, so src/dalmuti4/rules/*.md (the vendored rules digests,
+# D-006) ships in the wheel via this default alone. Narrowing this to
+# something like an explicit include = ["*.py"] would silently drop the
+# digests and break the runtime rules command in a deployed artifact with a
+# green test suite. Do not add a force-include table for the digests either
+# — hatchling then sees the path twice and fails the build with a
+# duplicate-path error.
+packages = ["src/dalmuti4"]
+
+[tool.ruff]
+target-version = "py311"
+
+[tool.ruff.lint]
+# Chosen by MEASUREMENT, not taste: every family listed here reports zero
+# findings across src, tests and scripts today, so the gate is enforceable from
+# this commit with no cleanup backlog and no blanket noqa. Each one catches a
+# class of real defect:
+#
+#   E4  — import placement and shadowing
+#   E7  — statement-level errors (comparisons to None/True, bare except-alikes)
+#   E9  — syntax and IO errors that stop the file being analysed at all
+#   F   — pyflakes: undefined names, unused imports, f-strings missing braces
+#   PLE — pylint ERRORS only, never its style opinions. This family earned its
+#         place: it found three literal zero-width spaces in commands.py that
+#         were invisible in source while carrying the mass-mention defence.
+#   B   — bugbear: mutable default arguments, loop-variable capture, silent
+#         `except` on a bare raise. Zero findings, so it is pure future value.
+#   A   — builtin shadowing.
+#   ASYNC — misuse of blocking calls on an async path.
+#
+# DELIBERATELY EXCLUDED, so the next person does not re-litigate it:
+#   I, UP  — import sorting and syntax modernisation. 67 and 57 findings, all
+#            cosmetic and all auto-fixable. Worth doing as its own sweep; not
+#            worth entangling with a behaviour change.
+#   S      — security. Its 10 findings in src are all deliberate and already
+#            documented in place: binding 0.0.0.0 is required by the host, and
+#            both asserts carry a `# nosec` with the reason. Enabling it would
+#            mean adding suppressions to satisfy a tool that is already
+#            satisfied by a comment.
+#   RUF    — 24 findings, mostly unused-noqa for rules this config does not
+#            enable, which would flip again the moment the selection changes.
+select = ["E4", "E7", "E9", "F", "PLE", "B", "A", "ASYNC"]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests bind fakes and exercise deliberately odd shapes; asserts are the point.
+"tests/*" = ["B011"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = [
+    "conformance: cites a rules-digest clause id",
+    "postgres: requires the real PostgreSQL driver lane (req~rt.dev-prod-parity~1)",
+]
+
+[tool.uv]
+# Supply-chain cooldown window for dependency resolution.
+exclude-newer = "7 days"

@@ -1,0 +1,33 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: dalmuti4
+      POSTGRES_PASSWORD: dalmuti4
+      POSTGRES_DB: dalmuti4_test
+    ports:
+      - "127.0.0.1:5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dalmuti4 -d dalmuti4_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+    # NB: No persistent volume for postgres data. `make db-down` (docker
+    # compose down -v) destroys the anonymous volume, so each boot is fresh.
+  # A SECOND INSTANCE, not a second database on the first: the rt.backing-services
+  # swap gate (D-002) must prove the repository contract against two distinct
+  # configured backing instances, and two databases sharing one server prove
+  # nothing about a swapped instance.
+  postgres2:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: dalmuti4
+      POSTGRES_PASSWORD: dalmuti4
+      POSTGRES_DB: dalmuti4_test2
+    ports:
+      - "127.0.0.1:5434:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dalmuti4 -d dalmuti4_test2"]
+      interval: 2s
+      timeout: 3s
+      retries: 20

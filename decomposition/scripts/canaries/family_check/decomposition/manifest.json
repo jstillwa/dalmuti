@@ -1,0 +1,35 @@
+{
+  "families": {
+    "schema": 1,
+    "entries": [
+      {
+        "family_id": "FAM-BAD",
+        "source": {"kind": "enum_members", "artifact": "src/foo.py", "symbol": "Foo"},
+        "cells": ["cell1", "cell2"],
+        "check": "enum_counter_reach"
+      },
+      {
+        "family_id": "FAM-SMOKE",
+        "source": {
+          "kind": "flag_tuple",
+          "symbol": "_CREATE_FLAGS",
+          "artifacts": ["src/parse.py"]
+        },
+        "check": "flag_order_cells"
+      },
+      {
+        "family_id": "FAM-SUBSET",
+        "invariant": "identity fields an adapter consumes into a command are a subset of the fields its auth scheme covers",
+        "source": {
+          "kind": "module_set",
+          "artifacts": ["src/adapter_whole_body.py", "src/adapter_narrow_sign.py"],
+          "symbols": {
+            "src/adapter_whole_body.py": "_interaction_to_command",
+            "src/adapter_narrow_sign.py": "_action_to_command"
+          }
+        },
+        "check": "consumed_subset"
+      }
+    ]
+  }
+}

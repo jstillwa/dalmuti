@@ -1,0 +1,7 @@
+trace_check report
+manifest: decomposition/manifest.json
+nodes requiring trace: 60  (retained=32, domain=28, excluded=6)
+distinct tagged ids: src=60, tests=60
+
+
+RESULT: clean

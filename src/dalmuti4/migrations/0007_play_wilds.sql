@@ -1,0 +1,19 @@
+-- 0007: plays.wilds — how many wild cards a logged play spent alongside its
+-- naturals.
+--
+-- `engine.trick.apply_play` FOLDS a wild into the pile's own count
+-- (`total = proposal.count + proposal.wilds`), so the pile and the board both
+-- report a set of four 9s plus a Jester as five. The play log recorded only
+-- the natural count, so the turn prompt's recap rendered the same set as four
+-- cards — a play that, read against the pile it beat, could not have been
+-- legal. Reported from live play.
+--
+-- Recorded rather than folded into `count` at the write: "four nines and a
+-- Jester" and "five nines" are different events, and the append-only log is
+-- the dispute record. The renderers fold; the log does not.
+--
+-- NULLABLE, with no default. Every row already in the log was written without
+-- measuring this, and a NOT NULL default would rewrite the whole table to
+-- assert a zero nobody observed. The readers treat absent as none, which is
+-- exactly what those rows have always rendered as.
+ALTER TABLE plays ADD COLUMN wilds INTEGER;

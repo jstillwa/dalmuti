@@ -1,0 +1,6 @@
+node_id,parent_id,name,kind,question,applicability,source_catalog,quality_attributes,implied_artifacts,verification
+root,,Root,root,Does the system exist at all?,always,seed,,,
+storage,root,Storage,quality,How is state persisted?,always,seed,,,
+storage,root,Storage again,quality,How is state persisted twice?,always,seed,,,
+delivery,ghost_parent,Delivery,quality,How are messages delivered?,always,seed,,,
+Bad.Id,root,Badly formed id,quality,Does the id parse?,always,seed,,,

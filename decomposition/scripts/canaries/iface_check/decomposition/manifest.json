@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "retained": [
+    {"id": "api.handler"},
+    {"id": "data.model"}
+  ]
+}

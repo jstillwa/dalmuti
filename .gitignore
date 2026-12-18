@@ -1,0 +1,146 @@
+# Temporary working files
+temp/
+.project/temp/
+
+# Git worktrees
+.worktrees/
+
+# Execute-project lock files
+.execute-project.lock
+.execute-project.lock.d/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Credentials (never commit)
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+testsettings.json
+secrets/
+credentials/
+config/local*
+.env
+.env.local
+.env.*.local
+temp.txt
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+pip-log.txt
+
+# Node.js
+node_modules/
+package-lock.json
+yarn.lock
+
+# Logs
+/Logs/
+/logs/
+.project/Logs/*
+!.project/Logs/.gitkeep
+*.log
+
+# Build artifacts
+dist/
+build/
+target/
+
+
+# Test coverage
+coverage/
+*.lcov
+.nyc_output/
+
+# Documentation build
+docs/_build/
+docs/.doctrees/
+
+# Temporary files
+*.tmp
+*.temp
+.cache/
+
+# SQLite databases (local data stores)
+*.db
+
+# Codex mirror
+.codex/
+
+# Submodule local files (submodule has its own .gitignore)
+# nx-it-aws-infra-terraform/ is a git submodule - see .gitmodules
+.mcp.json
+Certs
+/config
+.project/Docs/egnyte
+.project/Docs/node_modules
+
+# .NET
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.nupkg
+*.snupkg
+packages/
+
+# Claude Code runtime
+/.claude/scheduled_tasks.lock
+.pytest_cache
+.ruff_cache/
+# Egnyte harvested WebUI session (live cookies + CSRF token) and Chrome profile —
+# never commit. Default location is ~/.egnyte-agent/ (outside the repo); these
+# patterns guard against an in-repo --session/--profile override.
+.egnyte-agent/
+*.egnyte_session.json
+egnyte_session.json
+chrome-profile/
+
+# GAM (standalone binary distribution)
+gam/
+
+# Local agent / tool configs
+opencode.json
+.claude/settings.local.json
+.pi/
+.agents/
+
+*.zip
+
+# Repo-specific
+/tools/receipt-processing/receipts
+# Downloaded vendor invoices and receipts are financial documents, kept out of git
+/tools/receipt-processing/*_invoices/*.pdf
+/atlassian_invoices/
+# Machine-local tool state (gh device id and similar)
+/.local/
+
+# decomp_validation run scratch (file:line citations trip test_citation_integrity)
+.claude/skills/decomp_validation/_verdict-check-*.md
+.claude/skills/decomp_validation/_inventory-coverage.json
+.claude/skills/decomp_validation/_inventory.json
+# subagent-driven-development scratch (ledgers, briefs, per-task reports)
+.superpowers/
+# pi project extensions (embed a bifrost API key; never commit)
+# .agents/skills is a symlink to .claude/skills (one source of truth for
+# skill content; pi discovers project skills under .agents/skills)

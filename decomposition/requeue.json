@@ -1,0 +1,466 @@
+{
+  "entries": [
+    {
+      "id": "RQ-D-001",
+      "trigger": "D-001",
+      "date": "2026-07-18",
+      "status": "resolved",
+      "scope": "q.compatibility, if.api-contract",
+      "implemented_by": "engine-and-rules-buildout",
+      "resolution": {
+        "cite": "docs/findings/2026-08-01-decomp-validation.md",
+        "by": "decomp_validation-L2",
+        "date": "2026-08-01"
+      }
+    },
+    {
+      "id": "RQ-D-002",
+      "trigger": "D-002",
+      "date": "2026-07-19",
+      "status": "resolved",
+      "scope": "rt.dev-prod-parity, rt.backing-services, data.persistence, ops.reliability-backups",
+      "implemented_by": "engine-and-rules-buildout",
+      "resolution": {
+        "cite": "docs/findings/2026-08-01-decomp-validation.md",
+        "by": "decomp_validation-L2",
+        "date": "2026-08-01"
+      }
+    },
+    {
+      "id": "RQ-D-004",
+      "trigger": "D-004",
+      "date": "2026-07-19",
+      "status": "resolved",
+      "scope": "q.rules-fidelity, dom.dalmuti4.rules-digest, dom.dalmuti4.revolution, dom.dalmuti4.deck, dom.dalmuti4.trick-cycle",
+      "implemented_by": "engine-and-rules-buildout",
+      "resolution": {
+        "cite": "docs/findings/2026-08-01-decomp-validation.md",
+        "by": "decomp_validation-L2",
+        "date": "2026-08-01"
+      }
+    },
+    {
+      "id": "RQ-D-005",
+      "trigger": "D-005",
+      "date": "2026-07-19",
+      "status": "resolved",
+      "scope": "q.rules-fidelity, dom.dalmuti4.rules-digest, dom.dalmuti4.role-assignment, dom.dalmuti4.taxation, dom.dalmuti4.trick-cycle, dom.dalmuti4.revolution, dom.dalmuti4.round-lifecycle",
+      "implemented_by": "engine-and-rules-buildout",
+      "resolution": {
+        "cite": "docs/findings/2026-08-01-decomp-validation.md",
+        "by": "decomp_validation-L2",
+        "date": "2026-08-01"
+      }
+    },
+    {
+      "id": "RQ-D-007",
+      "trigger": "D-007",
+      "date": "2026-07-19",
+      "status": "resolved",
+      "scope": "q.rules-fidelity, dom.dalmuti4.taxation, dom.dalmuti4.role-assignment",
+      "implemented_by": "engine-and-rules-buildout",
+      "resolution": {
+        "cite": "docs/findings/2026-08-01-decomp-validation.md",
+        "by": "decomp_validation-L2",
+        "date": "2026-08-01"
+      }
+    },
+    {
+      "id": "RQ-D-008",
+      "trigger": "D-008",
+      "date": "2026-07-20",
+      "status": "resolved",
+      "scope": "q.rules-fidelity, dom.dalmuti4.revolution",
+      "implemented_by": "engine-and-rules-buildout",
+      "resolution": {
+        "cite": "docs/findings/2026-08-01-decomp-validation.md",
+        "by": "decomp_validation-L2",
+        "date": "2026-08-01"
+      }
+    },
+    {
+      "id": "RQ-D-010",
+      "trigger": "D-010",
+      "date": "2026-07-20",
+      "status": "resolved",
+      "scope": "dom.dalmuti4.standings, dom.dalmuti4.command-router, q.rules-fidelity",
+      "implemented_by": "engine-and-rules-buildout",
+      "resolution": {
+        "cite": "docs/findings/2026-08-01-decomp-validation.md",
+        "by": "decomp_validation-L2",
+        "date": "2026-08-01"
+      }
+    },
+    {
+      "id": "RQ-D-011",
+      "trigger": "D-011",
+      "date": "2026-07-20",
+      "status": "resolved",
+      "scope": "q.rules-fidelity, dom.dalmuti4.rules-digest, dom.dalmuti4.deal, ux.presentation",
+      "implemented_by": "engine-and-rules-buildout",
+      "resolution": {
+        "cite": "docs/findings/2026-08-01-decomp-validation.md",
+        "by": "decomp_validation-L2",
+        "date": "2026-08-01"
+      }
+    },
+    {
+      "id": "RQ-D-012",
+      "trigger": "D-012",
+      "date": "2026-07-20",
+      "status": "resolved",
+      "scope": "q.rules-fidelity, dom.dalmuti4.rules-digest, dom.dalmuti4.revolution, dom.dalmuti4.deck, dom.dalmuti4.trick-cycle, dom.dalmuti4.round-lifecycle",
+      "implemented_by": "engine-and-rules-buildout",
+      "resolution": {
+        "cite": "docs/findings/2026-08-01-decomp-validation.md",
+        "by": "decomp_validation-L2",
+        "date": "2026-08-01"
+      }
+    },
+    {
+      "id": "RQ-D-013",
+      "trigger": "D-013",
+      "date": "2026-07-20",
+      "status": "resolved",
+      "scope": "q.rules-fidelity, dom.dalmuti4.rules-digest, dom.dalmuti4.lobby, dom.dalmuti4.round-lifecycle, dom.dalmuti4.role-assignment",
+      "implemented_by": "engine-and-rules-buildout",
+      "resolution": {
+        "cite": "docs/findings/2026-08-01-decomp-validation.md",
+        "by": "decomp_validation-L2",
+        "date": "2026-08-01"
+      }
+    },
+    {
+      "id": "RQ-D-014",
+      "trigger": "D-014",
+      "date": "2026-07-20",
+      "status": "resolved",
+      "scope": "q.rules-fidelity, dom.dalmuti4.standings, dom.dalmuti4.role-assignment",
+      "implemented_by": "engine-and-rules-buildout",
+      "resolution": {
+        "cite": "docs/findings/2026-08-01-decomp-validation.md",
+        "by": "decomp_validation-L2",
+        "date": "2026-08-01"
+      }
+    },
+    {
+      "id": "RQ-D-015",
+      "trigger": "D-015",
+      "date": "2026-07-29",
+      "status": "resolved",
+      "scope": "q.rules-fidelity, dom.dalmuti4.revolution, dom.dalmuti4.role-assignment",
+      "implemented_by": "engine-and-rules-buildout",
+      "resolution": {
+        "cite": "docs/findings/2026-08-01-decomp-validation.md",
+        "by": "decomp_validation-L2",
+        "date": "2026-08-01"
+      }
+    },
+    {
+      "id": "RQ-D-016",
+      "trigger": "D-016",
+      "date": "2026-07-29",
+      "status": "resolved",
+      "scope": "dom.dalmuti4.stall-handling, dom.dalmuti4.scheduler, dom.dalmuti4.revolution, dom.dalmuti4.taxation",
+      "implemented_by": "engine-and-rules-buildout",
+      "resolution": {
+        "cite": "docs/findings/2026-08-01-decomp-validation.md",
+        "by": "decomp_validation-L2",
+        "date": "2026-08-01"
+      }
+    },
+    {
+      "id": "RQ-D-017",
+      "trigger": "D-017",
+      "date": "2026-07-30",
+      "status": "resolved",
+      "scope": "q.rules-fidelity, dom.dalmuti4.rules-digest, dom.dalmuti4.deal, dom.dalmuti4.round-lifecycle, dom.dalmuti4.role-assignment",
+      "implemented_by": "engine-and-rules-buildout",
+      "resolution": {
+        "cite": "docs/findings/2026-08-01-decomp-validation.md",
+        "by": "decomp_validation-L2",
+        "date": "2026-08-01"
+      }
+    },
+    {
+      "id": "RQ-D-018",
+      "trigger": "D-018",
+      "date": "2026-07-30",
+      "status": "resolved",
+      "scope": "q.rules-fidelity, dom.dalmuti4.rules-digest, dom.dalmuti4.deck, dom.dalmuti4.trick-cycle",
+      "implemented_by": "engine-and-rules-buildout",
+      "resolution": {
+        "cite": "docs/findings/2026-08-01-decomp-validation.md",
+        "by": "decomp_validation-L2",
+        "date": "2026-08-01"
+      }
+    },
+    {
+      "id": "RQ-D-003",
+      "trigger": "D-003",
+      "date": "2026-07-19",
+      "status": "resolved",
+      "scope": "dom.dalmuti4.reminders, dom.dalmuti4.stall-handling, dom.dalmuti4.scheduler, dom.dalmuti4.lobby, sec.access-control",
+      "implemented_by": "engine-and-rules-buildout",
+      "resolution": {
+        "cite": "docs/findings/2026-08-04-decomp-validation.md",
+        "by": "decomp_validation-L2",
+        "date": "2026-08-04"
+      }
+    },
+    {
+      "id": "RQ-D-006",
+      "trigger": "D-006",
+      "date": "2026-07-20",
+      "status": "resolved",
+      "scope": "dom.dalmuti4.rules-digest, q.rules-fidelity, ops.deployment",
+      "resolution": {
+        "cite": "docs/findings/2026-08-19-decomp-validation.md",
+        "by": "decomp_validation-L2",
+        "date": "2026-08-19"
+      }
+    },
+    {
+      "id": "RQ-D-019",
+      "trigger": "D-019",
+      "date": "2026-08-04",
+      "status": "resolved",
+      "scope": "dom.dalmuti4.lobby, dom.dalmuti4.round-lifecycle, dom.dalmuti4.command-router, q.rules-fidelity",
+      "implemented_by": "mattermost-production-readiness",
+      "resolution": {
+        "cite": "docs/findings/2026-08-04-decomp-validation.md",
+        "by": "decomp_validation-L2",
+        "date": "2026-08-04"
+      }
+    },
+    {
+      "id": "RQ-D-020",
+      "trigger": "D-020",
+      "date": "2026-08-04",
+      "status": "resolved",
+      "scope": "dom.dalmuti4.adapter-mattermost, ux.presentation, q.reliability",
+      "implemented_by": "mattermost-production-readiness",
+      "resolution": {
+        "cite": "docs/findings/2026-08-04-decomp-validation.md",
+        "by": "decomp_validation-L2",
+        "date": "2026-08-04"
+      }
+    },
+    {
+      "id": "RQ-D-021",
+      "trigger": "D-021",
+      "date": "2026-08-05",
+      "status": "resolved",
+      "scope": "sec.authn, dom.dalmuti4.adapter-mattermost, dom.dalmuti4.repository",
+      "implemented_by": "mattermost-production-readiness",
+      "resolution": {
+        "cite": "docs/findings/2026-08-19-decomp-validation.md",
+        "by": "decomp_validation-L2",
+        "date": "2026-08-19"
+      }
+    },
+    {
+      "id": "RQ-D-025",
+      "trigger": "D-025",
+      "date": "2026-08-17",
+      "status": "resolved",
+      "scope": "dom.dalmuti4.repository (live-game identity, channel-scoped uniqueness)",
+      "resolution": {
+        "cite": "docs/findings/2026-08-19-decomp-validation.md",
+        "by": "decomp_validation-L2",
+        "date": "2026-08-19"
+      }
+    },
+    {
+      "id": "RQ-D-026",
+      "trigger": "D-026",
+      "date": "2026-08-17",
+      "status": "resolved",
+      "scope": "sec.authn, dom.dalmuti4.adapter-slack (button freshness claim, deferred)",
+      "resolution": {
+        "cite": "docs/findings/2026-08-19-decomp-validation.md",
+        "by": "decomp_validation-L2",
+        "date": "2026-08-19"
+      }
+    },
+    {
+      "id": "RQ-D-022",
+      "trigger": "D-022",
+      "date": "2026-08-08",
+      "status": "resolved",
+      "scope": "dom.dalmuti4.round-lifecycle (auto-pass, play log) — GD-036",
+      "implemented_by": "play-summary-and-auto-pass",
+      "resolution": {
+        "cite": "docs/findings/2026-08-19-decomp-validation.md",
+        "by": "decomp_validation-L2",
+        "date": "2026-08-19"
+      }
+    },
+    {
+      "id": "RQ-D-023",
+      "trigger": "D-023",
+      "date": "2026-08-08",
+      "status": "resolved",
+      "scope": "dom.dalmuti4.taxation (interactive high-role exchange, opt-in) — GD-017, GD-018, GD-019, GD-025a",
+      "implemented_by": "play-summary-and-auto-pass",
+      "resolution": {
+        "cite": "docs/findings/2026-08-19-decomp-validation.md",
+        "by": "decomp_validation-L2",
+        "date": "2026-08-19"
+      }
+    },
+    {
+      "id": "RQ-D-024",
+      "trigger": "D-024",
+      "date": "2026-08-17",
+      "status": "resolved",
+      "scope": "dom.dalmuti4.stall-handling (host-takeover clock; amends D-003)",
+      "resolution": {
+        "cite": "docs/findings/2026-08-19-decomp-validation.md",
+        "by": "decomp_validation-L2",
+        "date": "2026-08-19"
+      }
+    },
+    {
+      "id": "RQ-D-027",
+      "trigger": "D-027",
+      "date": "2026-08-17",
+      "status": "resolved",
+      "scope": "dom.dalmuti4.reminders (second-reminder public mention; interprets D-003's cadence)",
+      "resolution": {
+        "cite": "docs/findings/2026-08-19-decomp-validation.md",
+        "by": "decomp_validation-L2",
+        "date": "2026-08-19"
+      }
+    },
+    {
+      "id": "RQ-FAM-02",
+      "trigger": "FAM-02",
+      "date": "2026-08-18",
+      "status": "resolved",
+      "scope": "dom.dalmuti4.adapter-mattermost, dom.dalmuti4.adapter-slack (create-flag x round-count-order cell coverage, declared as manifest family FAM-02)",
+      "implemented_by": "decomp-pipeline-augmentations-wt",
+      "resolution": {
+        "cite": "decomposition/runs/family_check.json",
+        "by": "closeout_gate-family_check",
+        "date": "2026-08-18"
+      }
+    },
+    {
+      "id": "RQ-L2-RERUN-WAVE",
+      "trigger": "decomp-pipeline-augmentations-wt",
+      "date": "2026-08-18",
+      "status": "resolved",
+      "scope": "the whole decomposition/scripts checker suite plus src/dalmuti4/pacing.py (this branch's own fix wave: v0.6 checker vendoring, DV-11..13, fidelity and requeue-ledger fixes, the pacing._expire_open_lobby fix) — awaits a fresh decomp_validation L2 run dated on or after 2026-08-18",
+      "resolution": {
+        "cite": "docs/findings/2026-08-19-decomp-validation.md",
+        "by": "decomp_validation-L2",
+        "date": "2026-08-19"
+      }
+    },
+    {
+      "id": "RQ-PR6-ACHIEVEMENTS-WAVE",
+      "trigger": "PR #6 feat wave (achievements, game codes, president faces, taxation-window cadence)",
+      "date": "2026-08-19",
+      "status": "resolved",
+      "scope": "src/dalmuti4 achievements substrate + store stats fold, game codes, president faces, pacing taxation-window pair; decomposition spec/acceptance bindings for the same",
+      "implemented_by": "feat/decomp-pipeline-augmentations (PR #6)",
+      "resolution": {
+        "cite": "docs/findings/2026-08-19-decomp-validation.md",
+        "by": "decomp_validation-L2",
+        "date": "2026-08-19"
+      }
+    },
+    {
+      "id": "RQ-PR6-DECOMP-DEBT",
+      "trigger": "PR #6 close-out gate run 2026-08-19 (post-merge)",
+      "date": "2026-08-24",
+      "status": "resolved",
+      "scope": "05_flows.md flows for feat.recovery and feat.achievements (FLOW_MISSING x2, SCENARIO_UNCOVERED x20); ct.achievement-row AchievementRow class + http/achievements edge wiring and ct.play-proposal on achievements (IFACE_CONTRACT_TYPE_MISSING, IFACE_CT_EDGE_UNWIRED x3); commands.py:1163 delegation citation (IFACE_DELEGATION_UNDISCHARGED); commands.py:1393 status-verb receipt discipline (RCPT_UNRESOLVED_BRANCH)",
+      "implemented_by": "feat/decomp-pipeline-augmentations (PR #6)",
+      "resolution": {
+        "cite": "docs/findings/2026-08-24-decomp-validation-rq-pr6-resolution.md",
+        "by": "independent-reviewer-session",
+        "date": "2026-08-24"
+      }
+    },
+    {
+      "id": "RQ-RECAP-DISCLOSURE-WAVE",
+      "trigger": "recap reading-order, block-layout and skip-disclosure wave (branch claude/turn-recap-message-order-egpaf9)",
+      "date": "2026-08-26",
+      "status": "resolved",
+      "scope": "ux.presentation, dom.dalmuti4.rendering (oldest-first recap ordering, one labelled block per trick, elisions at opposite ends, heading rename, block-wise budget fit); dom.dalmuti4.stall-handling (a table-made pass is named only to the seat it was made for, so no surface reports that a seat held no legal reply) — plus the 01_spec/04_acceptance/05_flows bindings for the same — awaits a fresh decomp_validation L2 run dated on or after 2026-08-26",
+      "implemented_by": "claude/turn-recap-message-order-egpaf9",
+      "resolution": {
+        "cite": "docs/findings/2026-08-26-decomp-validation.md",
+        "by": "decomp_validation-L2",
+        "date": "2026-08-26"
+      }
+    },
+    {
+      "id": "RQ-NOTIFY-DELIVERY-FAILURE-UNWIRED",
+      "trigger": "decomp_validation L2 run 2026-08-26, check 8 (symbol reachability)",
+      "date": "2026-08-26",
+      "status": "resolved",
+      "scope": "dom.dalmuti4.notifications (req~dom.dalmuti4.notifications~1, priority must): pacing.record_delivery_failure had zero src callers, and it is the only producer of the AuditEvent the requirement's delivery-failure obstacle (01_spec.md:885-889) demands; production discharged that obstacle with a telemetry counter plus reminder-interval healing, a degradation reasoned about at decisions.md:726 but never entered in exclusions.md's symbol-level list. Pre-existing, not introduced by the trigger wave. Wired now, on both shapes a lost delivery takes: http_api._record_prompt_delivery_failure calls it from the refused branch (http_api.py:1175), from the raised-transport except (http_api.py:1221) and from the reminder sink's lost-reminder branch (app.py:507), persisting the event through store.write_audit — pinned by tests/test_delivery_audit.py, tests/test_view_sink_delivery.py::test_a_prompt_whose_delivery_raises_is_recorded_like_a_refusal and ::test_a_fault_after_the_prompt_landed_is_not_a_lost_notification. Its sibling pacing.resume_after_restart is a separate obligation, tracked at RQ-NOTIFY-RESUME-AFTER-RESTART-UNWIRED",
+      "implemented_by": "pre-existing (predates branch claude/turn-recap-message-order-egpaf9)",
+      "resolution": {
+        "cite": "docs/findings/2026-08-26-decomp-validation.md",
+        "by": "pr-14-review-remediation",
+        "date": "2026-08-26"
+      }
+    },
+    {
+      "id": "RQ-NOTIFY-RESUME-AFTER-RESTART-UNWIRED",
+      "trigger": "decomp_validation L2 run 2026-08-26, check 8 (symbol reachability)",
+      "date": "2026-08-26",
+      "status": "resolved",
+      "scope": "dom.dalmuti4.notifications (req~dom.dalmuti4.notifications~1, priority must): pacing.resume_after_restart has zero src callers — the other half of the same delivery-failure obstacle as RQ-NOTIFY-DELIVERY-FAILURE-UNWIRED, split out because the two halves close differently. It NAMES the active games still awaiting a turn; it re-issues none, and app.build_app starts the scheduler without a boot pass. Stays unwired deliberately: the obstacle asks that a lost prompt be re-issued 'on the player's next interaction', which the reminder interval and the next commit already do, and a startup sweep would re-post prompts nobody asked for after every deploy — a behaviour change the obstacle does not call for. Now entered in exclusions.md's symbol-level list with its reopening condition (a deployment reports lost prompts surviving past one reminder interval). Pre-existing, not introduced by the trigger wave",
+      "implemented_by": "pre-existing (predates branch claude/turn-recap-message-order-egpaf9)",
+      "resolution": {
+        "cite": "decomposition/exclusions.md",
+        "by": "pr-14-review-remediation",
+        "date": "2026-08-26"
+      }
+    },
+    {
+      "id": "RQ-SCORE-IN-ROSTER-WAVE",
+      "trigger": "score in seat roster wave (branch feat/score-in-roster)",
+      "date": "2026-08-29",
+      "status": "resolved",
+      "scope": "ux.presentation, dom.dalmuti4.rendering (display player scores in seat roster across public board, DM turn prompt, and /dalmuti status; public projection carries standings; leak detector positional exclusion for score format)",
+      "implemented_by": "feat/score-in-roster",
+      "resolution": {
+        "cite": "docs/findings/2026-08-29-decomp-validation.md",
+        "by": "decomp_validation-L2",
+        "date": "2026-08-29"
+      }
+    },
+    {
+      "id": "RQ-TURN-ORDER-LESSER-ROLES-WAVE",
+      "trigger": "turn order reseating and lesser roles config wave (branch feat/turn-order-and-lesser-roles)",
+      "date": "2026-08-30",
+      "status": "resolved",
+      "scope": "dom.dalmuti4.trick-cycle, dom.dalmuti4.role-assignment, dom.dalmuti4.round-lifecycle, dom.dalmuti4.command-router, ux.presentation (dynamic circular turn order following social hierarchy with randomized citizens; configurable lesser-roles lobby option defaulting to off for <= 5 players and on for >= 6 players)",
+      "implemented_by": "feat/turn-order-and-lesser-roles",
+      "resolution": {
+        "cite": "docs/findings/2026-08-30-decomp-validation.md",
+        "by": "decomp_validation-L2",
+        "date": "2026-08-30"
+      }
+    },
+    {
+      "id": "RQ-SLACK-MULTI-WORKSPACE-OAUTH-WAVE",
+      "trigger": "Slack multi-workspace OAuth wave (per-workspace install for a publicly distributed app)",
+      "date": "2026-10-23",
+      "status": "resolved",
+      "scope": "sec.authn, sec.api, if.api-contract, data.model, data.migration, dom.dalmuti4.adapter-slack, dom.dalmuti4.notifications, rt.config (two public install routes with an IP-keyed admission limit; a per-workspace bot token stored on the existing installations row via migration 0011; a double-bound OAuth state; one token seam resolved per delivery so the request path and the scheduler cannot diverge; dead-token tombstoning so the scheduler stops retrying into a workspace that uninstalled the app)",
+      "implemented_by": "feat/slack-multi-workspace-oauth",
+      "resolution": {
+        "cite": "docs/findings/2026-10-23-decomp-validation.md",
+        "by": "decomp_validation-L2",
+        "date": "2026-10-23"
+      }
+    }
+  ]
+}

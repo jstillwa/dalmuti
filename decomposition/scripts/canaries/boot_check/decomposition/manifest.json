@@ -1,0 +1,5 @@
+{
+  "schema": 3,
+  "entrypoint": "python3 -c \"import dalmuti_canary_module_that_does_not_exist\"",
+  "boot_timeout_seconds": 3
+}

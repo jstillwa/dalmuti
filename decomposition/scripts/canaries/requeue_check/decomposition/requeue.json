@@ -1,0 +1,22 @@
+{
+  "entries": [
+    {
+      "id": "RQ-001",
+      "trigger": "D-001",
+      "date": "2026-08-01",
+      "status": "open",
+      "implemented_by": "wave-wave"
+    },
+    {
+      "id": "RQ-002",
+      "trigger": "D-002",
+      "date": "2026-08-02",
+      "status": "resolved",
+      "resolution": {
+        "by": "reviewer-user",
+        "date": "2026-08-10"
+      },
+      "implemented_by": "wave-implementor"
+    }
+  ]
+}

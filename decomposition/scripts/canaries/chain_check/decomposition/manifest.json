@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "retained": [
+    {"id": "api.route", "rev": 2},
+    {"id": "core.rules", "rev": 1}
+  ]
+}

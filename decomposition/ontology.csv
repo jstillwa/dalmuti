@@ -1,0 +1,56 @@
+node_id,parent_id,name,kind,question,applicability,source_catalog,quality_attributes,implied_artifacts,verification
+root,,Application,root,,always,,,,
+q,root,Quality axis,quality,,always,ISO25010,,,
+q.functional-suitability,q,Functional suitability,quality,Does output do what users need completely and correctly?,always,ISO25010,functional-suitability,acceptance-criteria set,acceptance tests
+q.performance,q,Performance efficiency,quality,Are there latency/throughput/capacity targets?,always,ISO25010,performance-efficiency,SLO doc; perf test harness,load test p95/p99
+q.compatibility,q,Compatibility,quality,Must it co-exist or interoperate with other systems?,if integrations,ISO25010,compatibility,interface contracts (OpenAPI/gRPC),contract tests
+q.usability,q,Usability,quality,Are there ergonomics/learnability requirements?,if human UI,ISO25010,usability,UX flow spec,usability heuristics review
+q.reliability,q,Reliability,quality,Are there availability/fault-tolerance targets?,always,ISO25010,reliability,retry/backoff; health checks,chaos/fault-injection test
+q.security,q,Security,quality,Is any data sensitive or access-controlled?,always,ISO25010,security,delegate to sec.* subtree,ASVS test set
+q.maintainability,q,Maintainability,quality,Any modularity/testability constraints?,always,ISO25010,maintainability,module boundaries; lint config,coverage + complexity gates
+q.portability,q,Portability,quality,Must it run across environments?,if multi-target,ISO25010,portability,config abstraction,build matrix
+q.rules-fidelity,q,Rules fidelity,quality,Is the domain governed by an external canonical rulebook?,if externally-ruled domain,ISO25010,functional-suitability,cited rules source (oracle); clause-derived conformance tests,conformance tests keyed to rulebook clauses; every fork logged as a decision
+sec,root,Security controls,cross_cutting,,if q.security yes,OWASP-ASVS,security,,
+sec.authn,sec,Authentication,cross_cutting,Does it authenticate users?,if user accounts,OWASP-ASVS,security,AuthenticationService; credential store iface,ASVS ch2 test cases
+sec.session,sec,Session management,cross_cutting,Are there authenticated sessions?,if sec.authn yes,OWASP-ASVS,security,SessionStore; token lifecycle,session-fixation/expiry tests
+sec.access-control,sec,Access control,cross_cutting,Are there roles/permissions?,if multi-role,OWASP-ASVS,security,AuthorizationPolicy; guard decorators,authz matrix tests
+sec.input-validation,sec,Input validation,cross_cutting,Does it accept untrusted input?,always,OWASP-ASVS,security,validation layer; DTO schemas,fuzz + injection tests
+sec.crypto,sec,Cryptography,cross_cutting,Is data encrypted in transit/at rest?,if sensitive data,OWASP-ASVS,security,KMS abstraction,crypto config review
+sec.errors-logging,sec,Error handling and logging,cross_cutting,Are security events logged without leaking secrets?,always,OWASP-ASVS,security,audit logger,log-scrubbing tests
+sec.api,sec,API and web service security,cross_cutting,Is there a public API surface?,if if.api-contract yes,OWASP-ASVS,security,rate limiting; auth middleware,ASVS ch on APIs
+rt,root,Runtime and service,functional,,if archetype=service,12Factor,portability;maintainability,,
+rt.config,rt,Config in environment,cross_cutting,Is config separated from code?,always,12Factor,portability,config loader; env schema,config-load test
+rt.backing-services,rt,Backing services as resources,functional,Are DBs/queues attached via config?,if external deps,12Factor,portability,resource handles via DI,swap-backing-service test
+rt.processes-stateless,rt,Stateless processes,domain_structural,Is per-request state externalized?,if horizontal scale,12Factor,reliability,stateless handlers; external store,restart-preserves-state test
+rt.logs-as-streams,rt,Logs as event streams,cross_cutting,Are logs written to stdout as a stream?,always,12Factor,maintainability,structured stdout logger,log-format test
+rt.disposability,rt,Fast startup and graceful shutdown,cross_cutting,Can processes start/stop quickly and cleanly?,if service,12Factor,reliability,signal handlers,startup/shutdown test
+rt.dependencies,rt,Explicit dependencies,cross_cutting,Are all dependencies declared and installable into a clean environment?,always,12Factor,portability;maintainability,pinned dependency manifest (pyproject + lock),clean-env install + cold-start import test
+rt.build-release-run,rt,Runnable release artifact,functional,Does a declared entrypoint start the composed release artifact?,always,12Factor,portability;reliability,__main__ or console-script entrypoint; manifest entrypoint key,boot_check: spawn entrypoint + health probe + SIGTERM exit 0
+rt.dev-prod-parity,rt,Dev/prod parity,cross_cutting,Do gates execute the same drivers and dialects production declares?,if rt.backing-services yes,12Factor,reliability;portability,prod-driver test lane (real DB/transport),gate suite executes each declared production driver at least once
+ops,root,Operations,quality,,if deployed,Well-Architected,reliability;performance-efficiency,,
+ops.observability,ops,Observability,cross_cutting,Are metrics/traces/logs emitted?,if deployed,Well-Architected,reliability,telemetry hooks,dashboard smoke test
+ops.reliability-backups,ops,Backups and recovery,functional,Is there RPO/RTO?,if durable data,Well-Architected,reliability,backup job; restore runbook,restore drill
+ops.cost,ops,Cost optimization,quality,Is there a cost budget?,if cloud,Well-Architected,performance-efficiency,resource sizing doc,cost report review
+ops.performance-efficiency,ops,Performance efficiency (infra),quality,Right-sized compute chosen?,if cloud,Well-Architected,performance-efficiency,capacity plan,load test at target size
+ops.deployment,ops,Deployment and packaging,functional,Can it be built and started from committed artifacts alone?,if deployed,Well-Architected,reliability;maintainability,README run instructions; runbook; container or platform config; CI pipeline,clean-clone build + boot_check on the shipped artifact
+data,root,Data,functional,,if persistent state,Volere,functional-suitability,,
+data.model,data,Data model,functional,What are the core entities and relations?,always,Volere,functional-suitability,domain models (dataclasses),schema review
+data.persistence,data,Persistence,functional,Is state durable across restarts?,if durable data,Volere,reliability,Repository interface,round-trip test
+data.migration,data,Schema migration,functional,Will the schema evolve?,if data.persistence yes,Volere,maintainability,migration scripts,forward/back migration test
+data.retention,data,Retention and deletion,cross_cutting,Are there retention/deletion rules?,if regulated data,Volere,security,retention policy job,deletion audit test
+data.privacy,data,Privacy and personal data,cross_cutting,Is personal data identified and minimized with an erasure path?,if personal data,GDPR,security,PII inventory; log-identifier policy; erasure path,erasure round-trip test + log-scrub audit
+if,root,Interfaces,functional,,if external callers,Volere,compatibility,,
+if.api-contract,if,API contract,functional,Is there a machine-readable API contract?,if external callers,Volere,compatibility,OpenAPI/gRPC spec,contract test
+ux,root,User experience,functional,,if human UI,Volere,usability,,
+ux.presentation,ux,Presentation,functional,What are the primary user flows/screens?,if human UI,Volere,usability,view stubs; flow map,flow walkthrough
+ux.accessibility,ux,Accessibility,cross_cutting,Are there a11y requirements (WCAG)?,if human UI,Volere,usability,a11y checklist,axe/WCAG audit
+if.i18n,if,Internationalization,cross_cutting,Multiple locales/currencies?,if multi-locale,Volere,usability,locale layer,pseudo-locale test
+shape,root,Computational shapes,domain_structural,,as domain requires,shape,,,
+shape.crud,shape,CRUD,domain_structural,Is this create/read/update/delete over entities?,per entity,shape,functional-suitability,repository + handlers,CRUD round-trip tests
+shape.state-machine,shape,State machine,domain_structural,Is behavior a set of states and guarded transitions?,per stateful process,shape,functional-suitability,state enum + transition table,transition/guard tests
+shape.pure-calculation,shape,Pure calculation,domain_structural,Is this a deterministic function of inputs?,per calculation,shape,functional-suitability,pure function + property tests,property tests
+shape.workflow-saga,shape,Workflow / saga,domain_structural,Is this a multi-step process with compensation?,per long-running op,shape,reliability,orchestrator + steps,saga rollback test
+shape.constraint-solver,shape,Constraint solver,domain_structural,Is this search over a constrained space?,per optimization,shape,functional-suitability,solver interface,solution-validity tests
+shape.stream-event,shape,Stream / event processing,domain_structural,Is this reacting to an event stream?,per stream,shape,performance-efficiency,consumer + handlers,ordering/idempotency tests
+shape.matcher,shape,Matcher,domain_structural,Is this pairing/routing entities by criteria?,per matching need,shape,functional-suitability,matcher interface,fairness/latency tests
+shape.composition-root,shape,Composition root,domain_structural,Is this the single module binding config to constructed dependencies and owning process start/stop?,per deployable process,shape,reliability;portability,build_app() + entrypoint wiring,boot check: spawn + health + real-adapter message + SIGTERM exit 0

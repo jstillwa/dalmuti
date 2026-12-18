@@ -1,0 +1,53 @@
+# Glossary
+
+Binding definitions. Later artifacts that use a term differently are defects.
+
+- Adapter: the platform-specific module translating inbound platform requests into engine commands and outbound intents into platform API calls.
+- Announcement: a public intent describing an event that already happened; never actionable.
+- Badge: one named achievement in the catalog — a counter, a bar, and the words a player reads. Earned when its counter reaches its bar and any extra condition it declares also holds; a secret badge shows only a lock and a hint until then.
+- Board: the single public message per game, updated in place, showing seats, roles, turn, pile and card counts.
+- Card: a rank plus, in the Great Dalmuti variant, the possibility of being a Jester; cards are never distinct instances, only ranks with counts.
+- Card face: the name a player reads and types for a rank whose stored number is an internal encoding — President's 3-10, J, Q, K, A, 2. One mapping in both directions: surfaces print the face, typed faces resolve to the internal rank at the command boundary, and wire values stay internal. Great Dalmuti's ranks are their own faces.
+- Claim: the persisted row recording that a player has earned a badge. Its primary key is what makes an award exactly-once, and inserting it is what licenses the unlock notice; a claim is removed only by erasure.
+- Clause: an identified rule statement in a vendored rules digest, citable by id (GD-nnn, PR-nnn) from a conformance test.
+- Counter: one integer on a player's lifetime statistics row, moved only by folding an accepted commit. Every badge measures exactly one, and several badges may measure the same one at different bars.
+- Dalmuti: the highest role in the Great Dalmuti variant; also rank 1 in that variant's deck.
+- Deal: the distribution of a shuffled deck into hands at the start of a round.
+- Deck: the exact multiset of cards a variant uses, defined by its digest.
+- Digest: the vendored, clause-numbered rules file that is the binding oracle for a variant. Immutable; changing it is a recorded decision.
+- Ephemeral message: a platform message visible to exactly one user, used for all private delivery.
+- EventReceipt: the stored record mapping a platform event id to the outcome it produced, making redelivery idempotent.
+- Finish order: the sequence in which players emptied their hands during a round; the input to role assignment.
+- Game: the channel-scoped aggregate holding variant, status, seats, rounds and version; the unit of concurrency control.
+- Game code: a short sayable name for a game — a two-or-three-letter word plus three digits — unique among live games only, accepted wherever a game token is read. An identifier, never a capability: it unlocks nothing a seat does not already unlock. A game may have none, in which case its id is the only token it answers to.
+- Game token: either form a command may name a game by — its game code or its 32-character hex id. Resolved to the id before authorization, engine, delivery or audit reads it.
+- Greater Peon: the lowest role in the Great Dalmuti variant; pays the largest tax.
+- Hand: the multiset of ranks held by one seat in one round; private to that seat's player.
+- Host: the player who created the game; holds lobby management rights until inactivity makes them claimable.
+- Installation: an authorized workspace or server the bot serves, holding its platform credentials.
+- Intent: a platform-neutral instruction from the engine to an adapter (post, update, send private, prompt with actions).
+- Jester: the Great Dalmuti wild card; combines with a rank per the digest.
+- Lead: the first play of a trick, which sets the count other plays must answer.
+- Legal play: a play that req~dom.dalmuti4.play-validation~1 accepts against the current pile, hand and variant.
+- Lobby: the pre-game state in which players join and the host starts.
+- Pass: declining to play when it is your turn, always permitted even when a legal play is available (GD-036, PR-029). Passing does NOT remove you from the trick — you are offered the turn again when it comes round (GD-037, PR-030). Only going out removes a player from the trick.
+- Peon: a low role in the Great Dalmuti variant, obliged to pay tax to the matching high role.
+- Pile: the current winning play a subsequent play must beat; empty when the trick is open.
+- Play: an immutable record of one player action — a set of cards, or a pass.
+- Player: a person identified by their platform user id within one installation.
+- President: the variant played with a standard 52-card deck, roles President through Scum; also the highest role in that variant.
+- Rank: the number on a card; its power direction is variant-defined (Great Dalmuti: lower is more powerful; President: higher is more powerful).
+- Revolution: the digest-defined condition in a dealt hand that cancels taxation and may invert the hierarchy.
+- Role: a player's position in the social hierarchy for a round, derived from the previous round's finish order.
+- Round: one deal-to-exhaustion cycle: dealing, taxation, playing, complete.
+- Seat: a player's position in a game, carrying seat index and current role; distinct from Player because one person may hold seats in several games.
+- Set: one or more cards of the same rank, optionally completed by wild cards, played as a unit. Its size is the folded total of naturals plus wilds — the size the pile is set to, and the size every surface names.
+- Status (verb): the read-only recovery answer — the table in the board's own words, the caller's hand, and whatever is pending on the caller's seat re-sent as a live prompt. It commits nothing and prompts no other seat.
+- Stall threshold: the configured duration after which a game awaiting an action takes the least destructive documented auto-action.
+- Standings: cumulative finish positions and derived points across the rounds of a game.
+- Taxation: the digest-defined card exchange between high and low roles at the start of a round with an established hierarchy.
+- Trick: one cycle of play beginning with a lead and ending when every player still holding cards passes consecutively after the most recent play; an intervening play resets that count. The pile is then set aside out of play for the rest of the round.
+- Turn pointer: the field naming the seat entitled to act; advances to the next seat still active in the trick.
+- Variant: the selected ruleset — great-dalmuti or president — resolved through the variant registry to a complete rule set.
+- Version: the monotonic integer on a Game used for optimistic concurrency control and for discarding stale renders.
+- Wild card: a card with no rank of its own that completes a set per its variant's digest; the Jester is the only wild card in scope.

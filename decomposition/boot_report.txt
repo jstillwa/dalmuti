@@ -1,0 +1,7 @@
+boot_check report
+project: .
+entrypoint: python3 -m dalmuti4
+health: http://127.0.0.1:8000/healthz  timeout: 10.0s
+
+
+RESULT: clean

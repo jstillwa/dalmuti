@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DISPOSABLE MOCKUP - ux.presentation</title>
+<style>
+  :root {
+    --bg: #f7f7f8; --panel: #ffffff; --line: #e3e3e6; --ink: #1d1c1d;
+    --muted: #616061; --accent: #1264a3; --good: #007a5a; --warn: #b8860b;
+    --chip: #f1f1f3;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .banner {
+    background: #b8272d; color: #fff; padding: 10px 16px; font-weight: 700;
+    letter-spacing: .04em; text-align: center; position: sticky; top: 0; z-index: 9;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 22px; margin: 28px 0 4px; }
+  h2 { font-size: 15px; margin: 32px 0 2px; color: var(--muted);
+       text-transform: uppercase; letter-spacing: .06em; }
+  .note { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
+  .msg {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+    padding: 14px 16px; margin: 10px 0 18px;
+  }
+  .msg.eph { border-left: 4px solid var(--accent); background: #f8fbfd; }
+  .who { font-weight: 700; }
+  .who .bot {
+    background: var(--chip); color: var(--muted); font-size: 10px; font-weight: 700;
+    border-radius: 3px; padding: 1px 4px; margin-left: 6px; vertical-align: 2px;
+  }
+  .stamp { color: var(--muted); font-size: 12px; margin-left: 6px; }
+  .title { font-weight: 700; margin: 8px 0 6px; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 14px; }
+  th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; font-size: 12px;
+       text-transform: uppercase; letter-spacing: .04em; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .turn { background: #fff8e1; }
+  .cards { margin: 6px 0; }
+  .card {
+    display: inline-block; border: 1px solid var(--line); border-radius: 6px;
+    background: var(--chip); padding: 4px 9px; margin: 3px 4px 3px 0;
+    font-variant-numeric: tabular-nums; font-size: 14px;
+  }
+  .card b { font-size: 15px; }
+  .card .x { color: var(--muted); }
+  .card.jester { background: #efe7fb; border-color: #d9c9f5; }
+  .pile { background: #eef6ff; border: 1px solid #cfe3f7; border-radius: 6px;
+          padding: 8px 10px; margin: 8px 0; }
+  .btns { margin-top: 10px; }
+  .btn {
+    display: inline-block; border: 1px solid var(--line); border-radius: 4px;
+    background: #fff; padding: 7px 13px; margin: 4px 6px 0 0; font-size: 14px;
+    font-weight: 600; color: var(--ink);
+  }
+  .btn.primary { background: var(--good); border-color: var(--good); color: #fff; }
+  .btn.ghost { color: var(--muted); }
+  .btn.dim { color: #a5a5a8; background: #fafafa; }
+  .ctx { color: var(--muted); font-size: 13px; margin-top: 8px; }
+  .role { font-size: 12px; color: var(--muted); }
+  ul.plain { margin: 6px 0; padding-left: 18px; }
+  ul.plain li { margin: 2px 0; }
+  .kicker { color: var(--good); font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="banner">DISPOSABLE MOCKUP — not approved UX</div>
+<div class="wrap">
+
+<h1>ux.presentation — four surfaces</h1>
+<p class="note">
+  Static rendering of the surfaces ratified at the Phase 1 stop. Variant shown:
+  Great Dalmuti, 6 players, round 2. No scripts, no network, nothing here is
+  traced or tagged.
+</p>
+
+<h2>1 — Public channel game board (updated in place)</h2>
+<p class="note">One message per game, edited as state advances. Renders from the
+committed game version; a late render is discarded rather than overwriting a
+newer board.</p>
+<div class="msg">
+  <div><span class="who">Dalmuti<span class="bot">APP</span></span><span class="stamp">10:14 AM</span></div>
+  <div class="title">Great Dalmuti — #card-club — Round 2</div>
+  <table>
+    <thead>
+      <tr><th>Seat</th><th>Player</th><th>Role</th><th class="num">Cards</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>@ana</td><td class="role">Dalmuti</td><td class="num">7</td><td>played</td></tr>
+      <tr class="turn"><td>2</td><td>@ben</td><td class="role">Lesser Dalmuti</td><td class="num">9</td><td><b>to play</b></td></tr>
+      <tr><td>3</td><td>@cleo</td><td class="role">Merchant</td><td class="num">11</td><td>passed</td></tr>
+      <tr><td>4</td><td>@dev</td><td class="role">Merchant</td><td class="num">4</td><td>passed</td></tr>
+      <tr><td>5</td><td>@eli</td><td class="role">Lesser Peon</td><td class="num">13</td><td>waiting</td></tr>
+      <tr><td>6</td><td>@fern</td><td class="role">Greater Peon</td><td class="num">10</td><td>waiting</td></tr>
+    </tbody>
+  </table>
+  <div class="pile">
+    <b>Pile to beat:</b> three 9s &nbsp;·&nbsp; played by @ana
+    &nbsp;·&nbsp; beat it with three cards of rank 8 or lower
+  </div>
+  <div class="ctx">Waiting on @ben since 9:52 AM · reminder in 22h ·
+    <b>/dalmuti hand</b> to see your cards · <b>/dalmuti rules</b> for the ruleset in force</div>
+</div>
+
+<h2>2 — Private hand view (ephemeral / DM)</h2>
+<p class="note">Visible only to the requesting player. Grouped by rank with
+counts — never card instances — and legal plays computed against the current
+pile.</p>
+<div class="msg eph">
+  <div><span class="who">Dalmuti<span class="bot">APP</span></span><span class="stamp">Only visible to you</span></div>
+  <div class="title">Your hand — 9 cards</div>
+  <div class="cards">
+    <span class="card"><b>4</b> <span class="x">×1</span></span>
+    <span class="card"><b>7</b> <span class="x">×2</span></span>
+    <span class="card"><b>8</b> <span class="x">×3</span></span>
+    <span class="card"><b>11</b> <span class="x">×2</span></span>
+    <span class="card jester"><b>Jester</b> <span class="x">×1</span></span>
+  </div>
+  <div class="title">Legal plays against three 9s</div>
+  <ul class="plain">
+    <li>three 8s</li>
+    <li>two 8s + Jester</li>
+    <li>two 7s + Jester</li>
+    <li>pass</li>
+  </ul>
+  <div class="ctx">Jesters are wild and count as any rank in a set.</div>
+</div>
+
+<h2>3 — Turn prompt (private, actionable)</h2>
+<p class="note">Delivered when the turn reaches you. Two interactions to play:
+open, then choose. Re-summonable with <b>/dalmuti turn</b> if dismissed.</p>
+<div class="msg eph">
+  <div><span class="who">Dalmuti<span class="bot">APP</span></span><span class="stamp">Only visible to you</span></div>
+  <div class="title">Your turn in #card-club</div>
+  <div class="pile"><b>Pile to beat:</b> three 9s (@ana) — you need three cards of rank 8 or lower</div>
+  <div class="cards">
+    <span class="card"><b>4</b> <span class="x">×1</span></span>
+    <span class="card"><b>7</b> <span class="x">×2</span></span>
+    <span class="card"><b>8</b> <span class="x">×3</span></span>
+    <span class="card"><b>11</b> <span class="x">×2</span></span>
+    <span class="card jester"><b>Jester</b> <span class="x">×1</span></span>
+  </div>
+  <div class="btns">
+    <span class="btn primary">Play three 8s</span>
+    <span class="btn">Two 8s + Jester</span>
+    <span class="btn">Two 7s + Jester</span>
+    <span class="btn ghost">Pass</span>
+  </div>
+  <div class="btns">
+    <span class="btn dim">Four 8s — you hold 3</span>
+    <span class="btn dim">Three 11s — does not beat three 9s</span>
+  </div>
+  <div class="ctx">Illegal options are shown disabled with the reason, so the
+    rules are learnable from the prompt itself. Large hands collapse to a
+    rank-then-count picker rather than truncating.</div>
+</div>
+
+<h2>4 — Public announcements</h2>
+<p class="note">Self-sufficient: each is readable without scrolling back.</p>
+<div class="msg">
+  <div><span class="who">Dalmuti<span class="bot">APP</span></span><span class="stamp">10:31 AM</span></div>
+  <div>@ben played <b>three 8s</b> — 6 cards left. Pile to beat: three 8s. Next: @cleo (passed) → @eli.</div>
+</div>
+<div class="msg">
+  <div><span class="who">Dalmuti<span class="bot">APP</span></span><span class="stamp">11:02 AM</span></div>
+  <div><span class="kicker">Trick won by @ben</span> — everyone else passed. @ben leads the next trick.</div>
+</div>
+<div class="msg">
+  <div><span class="who">Dalmuti<span class="bot">APP</span></span><span class="stamp">1:47 PM</span></div>
+  <div class="title">Round 2 complete — new hierarchy</div>
+  <table>
+    <thead><tr><th class="num">Finish</th><th>Player</th><th>New role</th><th class="num">Points</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>@dev</td><td>Dalmuti</td><td class="num">11</td></tr>
+      <tr><td class="num">2</td><td>@ben</td><td>Lesser Dalmuti</td><td class="num">9</td></tr>
+      <tr><td class="num">3</td><td>@ana</td><td>Merchant</td><td class="num">14</td></tr>
+      <tr><td class="num">4</td><td>@fern</td><td>Merchant</td><td class="num">6</td></tr>
+      <tr><td class="num">5</td><td>@cleo</td><td>Lesser Peon</td><td class="num">4</td></tr>
+      <tr><td class="num">6</td><td>@eli</td><td>Greater Peon</td><td class="num">7</td></tr>
+    </tbody>
+  </table>
+  <div class="ctx">Taxation next: @eli sends 2 best cards to @dev, @cleo sends 1
+    to @ben. Both Peons have been sent private prompts.</div>
+</div>
+<div class="msg">
+  <div><span class="who">Dalmuti<span class="bot">APP</span></span><span class="stamp">2:15 PM</span></div>
+  <div>Reminder: @eli, your taxation is holding up round 3. It has been 24h —
+    after 48h the highest cards are sent automatically.</div>
+</div>
+
+</div>
+</body>
+</html>

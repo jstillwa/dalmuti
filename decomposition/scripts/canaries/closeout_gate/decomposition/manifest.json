@@ -1,0 +1,7 @@
+{"checkers": {"schema": 1, "entries": [
+  {"name": "ghost_check", "path": "decomposition/scripts/ghost_check.py",
+   "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+   "source_version": "0.6.0", "canary": "decomposition/scripts/canaries/ghost_check"},
+  {"name": "drift_check", "path": "decomposition/scripts/drift_check.py",
+   "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+   "source_version": "0.6.0", "canary": "decomposition/scripts/canaries/drift_check"}]}}

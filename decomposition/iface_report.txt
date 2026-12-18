@@ -1,0 +1,2 @@
+iface_check report
+RESULT: clean
